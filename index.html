@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gagan Bhandari | Junior Frontend Developer</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --ink: #1a1a14;
+      --rust: #c0392b;
+      --gold: #d4a017;
+      --muted: #7a7060;
+      --border: #ccc5b0;
+      --card-bg: #faf7f0;
+      --code-bg: #2b2b22;
+      --tag-bg: #e8e0cc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    h1, h2, h3, h4, .display-font { font-family: 'Syne', sans-serif; }
+    code, pre, .mono { font-family: 'DM Mono', monospace; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: var(--ink);
+      border-bottom: 2px solid var(--rust);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .navbar-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--cream) !important;
+      letter-spacing: 0.05em;
+    }
+    .navbar-brand span { color: var(--rust); }
+    .nav-link {
+      color: #b0a898 !important;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      padding: 0.5rem 0.9rem !important;
+    }
+    .nav-link:hover { color: var(--gold) !important; }
+    .navbar-toggler { border-color: var(--rust); }
+    .navbar-toggler-icon { filter: invert(1); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 6rem 0 4rem;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -10%;
+      top: 10%;
+      width: 55vw;
+      height: 55vw;
+      max-width: 700px;
+      max-height: 700px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 1px;
+      background: var(--rust);
+    }
+    .hero h1 {
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--rust);
+    }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 1.8rem 0 2.5rem;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+    .btn-primary-custom {
+      background: var(--ink);
+      color: var(--cream);
+      border: 2px solid var(--ink);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.8rem 2rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.25s, color 0.25s, transform 0.2s;
+    }
+    .btn-primary-custom:hover {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .btn-outline-custom {
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--border);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.8rem 2rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-outline-custom:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hero-badge {
+      position: absolute;
+      right: 8%;
+      bottom: 12%;
+      width: 140px;
+      height: 140px;
+      animation: spin 20s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── SECTION SHARED ── */
+    .section { padding: 6rem 0; }
+    .section-alt { background: #f0ebe0; }
+    .section-dark { background: var(--ink); color: var(--cream); }
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 0.5rem;
+    }
+    .section-dark .section-label { color: var(--gold); }
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .section-intro {
+      color: var(--muted);
+      max-width: 600px;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin-bottom: 3.5rem;
+    }
+    .section-dark .section-intro { color: #9a9080; }
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 0 3.5rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-img-frame {
+      position: relative;
+      display: inline-block;
+    }
+    .about-img-frame::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border: 2px solid var(--gold);
+      z-index: 0;
+    }
+    .about-avatar {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--tag-bg);
+      font-size: 6rem;
+    }
+    .avatar-placeholder {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, #e8e0cc 0%, #d4c9a8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .skill-tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--ink);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.3rem 0.75rem;
+      border: 1px solid var(--border);
+      margin: 0.25rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── TOPIC CARDS ── */
+    .topic-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 2.2rem 2rem;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .topic-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--rust);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .topic-card:hover::before { transform: scaleX(1); }
+    .topic-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+    }
+    .card-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--border);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      user-select: none;
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--ink);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+    }
+    .topic-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.02em;
+    }
+    .topic-card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ── CODE DEMO ── */
+    .code-panel {
+      background: var(--code-bg);
+      border-radius: 0;
+      border: 1px solid #3a3a2e;
+      overflow: hidden;
+    }
+    .code-header {
+      background: #222218;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid #3a3a2e;
+    }
+    .code-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+    .code-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: #6a6a5a;
+      margin-left: auto;
+      letter-spacing: 0.1em;
+    }
+    .code-body {
+      padding: 1.4rem 1.6rem;
+      overflow-x: auto;
+    }
+    .code-body pre {
+      margin: 0;
+      font-size: 0.8rem;
+      line-height: 1.7;
+      color: #d4ccb4;
+      white-space: pre-wrap;
+    }
+    .hl-tag { color: #e07070; }
+    .hl-attr { color: #88aadd; }
+    .hl-val { color: #98c598; }
+    .hl-comment { color: #6a6a5a; font-style: italic; }
+    .hl-kw { color: #e0a060; }
+    .hl-str { color: #98c598; }
+    .hl-fn { color: #88aadd; }
+    .hl-num { color: #c0a0e0; }
+
+    /* ── DETAIL SECTION (expanded knowledge) ── */
+    .knowledge-block {
+      border-left: 3px solid var(--rust);
+      padding: 1.5rem 0 1.5rem 2rem;
+      margin-bottom: 2rem;
+    }
+    .knowledge-block h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .knowledge-block p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .section-dark .knowledge-block { border-left-color: var(--gold); }
+    .section-dark .knowledge-block p { color: #9a9080; }
+
+    /* ── LIVE DEMO ── */
+    .demo-frame {
+      border: 2px solid var(--border);
+      padding: 2rem;
+      background: #fff;
+      position: relative;
+    }
+    .demo-label {
+      position: absolute;
+      top: -12px; left: 1.5rem;
+      background: var(--rust);
+      color: #fff;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      padding: 0.15rem 0.7rem;
+      text-transform: uppercase;
+    }
+
+    /* ── BOOTSTRAP DEMO ── */
+    .bs-demo-card {
+      border: 1px solid #dee2e6;
+      border-radius: 0;
+    }
+
+    /* ── JS DEMO ── */
+    .js-counter {
+      font-family: 'Syne', sans-serif;
+      font-size: 4rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .js-btn {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      padding: 0.6rem 1.4rem;
+      border: 2px solid var(--ink);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      margin: 0.25rem;
+    }
+    .js-btn:hover { background: var(--ink); color: var(--cream); }
+    #jsOutput {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      background: var(--code-bg);
+      color: #d4ccb4;
+      padding: 0.8rem 1rem;
+      margin-top: 1rem;
+      min-height: 2.5rem;
+    }
+
+    /* ── ACCORDION OVERRIDE ── */
+    .accordion-button {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--card-bg);
+      color: var(--ink);
+      border-radius: 0 !important;
+    }
+    .accordion-button:not(.collapsed) {
+      background: var(--ink);
+      color: var(--cream);
+      box-shadow: none;
+    }
+    .accordion-button:not(.collapsed)::after { filter: invert(1); }
+    .accordion-item { border: 1px solid var(--border); border-radius: 0 !important; margin-bottom: 0.5rem; }
+    .accordion-body { font-size: 0.92rem; color: var(--muted); line-height: 1.75; background: var(--card-bg); }
+
+    /* ── CONTACT / FOOTER ── */
+    .footer-nav a {
+      color: #9a9080;
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin: 0 0.8rem;
+      transition: color 0.2s;
+    }
+    .footer-nav a:hover { color: var(--gold); }
+    .social-link {
+      width: 42px; height: 42px;
+      border: 1px solid #3a3a2e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #9a9080;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      margin: 0 0.25rem;
+    }
+    .social-link:hover { border-color: var(--rust); color: var(--rust); }
+    .contact-email {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      text-decoration: none;
+      border-bottom: 2px solid var(--rust);
+      transition: color 0.2s;
+    }
+    .contact-email:hover { color: var(--gold); }
+
+    /* ── CSS DEMO ── */
+    .css-box {
+      width: 80px; height: 80px;
+      background: var(--rust);
+      margin: 0 auto 1rem;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .css-box:hover {
+      transform: rotate(45deg) scale(1.2);
+      background: var(--gold);
+      border-radius: 50%;
+    }
+    .css-card-demo {
+      background: linear-gradient(135deg, #2b2b22, #3a3a2e);
+      color: var(--cream);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .css-card-demo::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at 60% 40%, rgba(192,57,43,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+
+    /* ── BADGE INLINE ── */
+    .badge-custom {
+      background: var(--tag-bg);
+      color: var(--ink);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid var(--border);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── PROGRESS BARS ── */
+    .skill-bar { margin-bottom: 1.2rem; }
+    .skill-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+      color: var(--muted);
+    }
+    .progress {
+      height: 4px;
+      background: var(--border);
+      border-radius: 0;
+      overflow: visible;
+    }
+    .progress-bar {
+      background: var(--rust);
+      border-radius: 0;
+      transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @media (max-width: 768px) {
+      .hero-stats { gap: 1.5rem; }
+      .hero-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">GB<span>.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#fullstack">Full Stack</a></li>
+        <li class="nav-item"><a class="nav-link" href="#html">HTML</a></li>
+        <li class="nav-item"><a class="nav-link" href="#css">CSS</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bootstrap">Bootstrap</a></li>
+        <li class="nav-item"><a class="nav-link" href="#javascript">JavaScript</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <div class="hero-eyebrow fade-up">Junior Frontend Developer</div>
+        <h1 class="fade-up delay-1">
+          Gagan<br>
+          <em>Bhandari</em>
+        </h1>
+        <p class="hero-subtitle fade-up delay-2">
+          Building thoughtful, pixel-perfect web experiences with HTML, CSS, Bootstrap & JavaScript.
+          Passionate about clean code and beautiful interfaces.
+        </p>
+        <div class="d-flex flex-wrap gap-3 fade-up delay-3">
+          <a href="#fullstack" class="btn-primary-custom">
+            <i class="bi bi-stack"></i> View Portfolio
+          </a>
+          <a href="#contact" class="btn-outline-custom">
+            <i class="bi bi-envelope"></i> Get in Touch
+          </a>
+        </div>
+        <div class="hero-stats fade-up delay-4">
+          <div>
+            <div class="stat-num">5+</div>
+            <div class="stat-label">Projects Built</div>
+          </div>
+          <div>
+            <div class="stat-num">4</div>
+            <div class="stat-label">Core Skills</div>
+          </div>
+          <div>
+            <div class="stat-num">∞</div>
+            <div class="stat-label">Curiosity Level</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spinning badge -->
+  <svg class="hero-badge" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="70" cy="70" r="65" stroke="#c0392b" stroke-width="1" stroke-dasharray="4 6"/>
+    <path d="M 70 15 A 55 55 0 1 1 69.99 15" fill="none" stroke="none" id="textCircle"/>
+    <text font-family="DM Mono, monospace" font-size="10.5" letter-spacing="3.2" fill="#c0392b">
+      <textPath href="#textCircle">FRONTEND · DEVELOPER · PORTFOLIO ·</textPath>
+    </text>
+    <text x="70" y="76" text-anchor="middle" font-family="Syne, sans-serif" font-size="22" font-weight="800" fill="#1a1a14">GB</text>
+  </svg>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="section section-alt" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-4 text-center text-lg-start fade-up">
+        <div class="about-img-frame d-inline-block">
+          <div class="avatar-placeholder">
+            <i class="bi bi-person-fill" style="color:#c0c0a0;"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8 fade-up delay-1">
+        <div class="section-label">01 — About Me</div>
+        <h2 class="section-title">Crafting the web,<br>one line at a time.</h2>
+        <p style="color:var(--muted);line-height:1.85;margin-bottom:1.5rem;">
+          Hi, I'm <strong>Gagan Bhandari</strong> — a junior frontend developer with a passion for building
+          clean, accessible, and visually compelling web applications. Currently studying Full Stack Development,
+          I enjoy turning design concepts into living, breathing websites.
+        </p>
+        <p style="color:var(--muted);line-height:1.85;margin-bottom:2rem;">
+          When I'm not writing code, I'm studying new frameworks, sketching UI ideas, or exploring the latest
+          trends in web technology. I believe great design and solid engineering are two sides of the same coin.
+        </p>
+        <div>
+          <span class="skill-tag">HTML5</span>
+          <span class="skill-tag">CSS3</span>
+          <span class="skill-tag">Bootstrap 5</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">Responsive Design</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Accessibility</span>
+          <span class="skill-tag">Node.js (learning)</span>
+        </div>
+
+        <div class="mt-4">
+          <div class="skill-bar">
+            <div class="skill-bar-label"><span>HTML &amp; CSS</span><span>85%</span></div>
+            <div class="progress"><div class="progress-bar" style="width:85%" id="pb1"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-label"><span>Bootstrap</span><span>80%</span></div>
+            <div class="progress"><div class="progress-bar" style="width:80%" id="pb2"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-label"><span>JavaScript</span><span>70%</span></div>
+            <div class="progress"><div class="progress-bar" style="width:70%" id="pb3"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 1. WHAT IS FULL STACK DEVELOPMENT ═══ -->
+<section class="section" id="fullstack">
+  <div class="container">
+    <div class="section-label fade-up">02 — Section One</div>
+    <h2 class="section-title fade-up delay-1">What is Full Stack<br>Development?</h2>
+    <p class="section-intro fade-up delay-2">
+      Full stack development refers to the ability to build both the visible parts of a website
+      (frontend) and the behind-the-scenes logic (backend) that powers it.
+    </p>
+    <hr class="divider">
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-4 fade-up">
+        <div class="topic-card">
+          <div class="card-number">01</div>
+          <div class="card-icon"><i class="bi bi-layout-text-window-reverse"></i></div>
+          <h3>Frontend</h3>
+          <p>Everything the user <em>sees and interacts with</em>. Built with HTML, CSS, and JavaScript.
+          Frameworks like React, Vue, and Angular live here. The goal is a fast, beautiful, accessible UI.</p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up delay-1">
+        <div class="topic-card">
+          <div class="card-number">02</div>
+          <div class="card-icon"><i class="bi bi-server"></i></div>
+          <h3>Backend</h3>
+          <p>The <em>logic, data, and business rules</em> running on a server. Languages include Node.js, Python,
+          PHP, and Java. Handles authentication, APIs, databases, and application logic.</p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up delay-2">
+        <div class="topic-card">
+          <div class="card-number">03</div>
+          <div class="card-icon"><i class="bi bi-database"></i></div>
+          <h3>Database</h3>
+          <p>Where all the <em>data lives and is stored</em>. SQL databases (MySQL, PostgreSQL) or NoSQL
+          alternatives (MongoDB, Firebase). Full stack devs understand both querying and schema design.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Knowledge blocks -->
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-6 fade-up">
+        <div class="knowledge-block">
+          <h4>The Full Stack Mental Model</h4>
+          <p>Think of a restaurant. The <strong>frontend</strong> is the dining room — what customers see.
+          The <strong>backend</strong> is the kitchen — where the cooking (logic) happens. The <strong>database</strong>
+          is the pantry — where ingredients (data) are stored. A full stack developer can work in all three areas.</p>
+        </div>
+        <div class="knowledge-block">
+          <h4>Common Tech Stacks</h4>
+          <p><strong>MERN:</strong> MongoDB · Express · React · Node.js<br>
+          <strong>LAMP:</strong> Linux · Apache · MySQL · PHP<br>
+          <strong>JAMstack:</strong> JavaScript · APIs · Markup<br>
+          Each stack has its strengths — the choice depends on the project's requirements.</p>
+        </div>
+        <div class="knowledge-block">
+          <h4>Why Learn Full Stack?</h4>
+          <p>Full stack developers are highly valued because they can see the <em>entire picture</em> of an application.
+          They can debug across layers, communicate with specialists on both sides, and build complete prototypes
+          independently — making them incredibly versatile team members.</p>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-up delay-1">
+        <!-- Diagram -->
+        <div class="code-panel">
+          <div class="code-header">
+            <div class="code-dot" style="background:#ff5f57;"></div>
+            <div class="code-dot" style="background:#febc2e;"></div>
+            <div class="code-dot" style="background:#28c840;"></div>
+            <span class="code-label">FULL STACK ARCHITECTURE</span>
+          </div>
+          <div class="code-body">
+            <pre>
+<span class="hl-comment">/* ── CLIENT (BROWSER) ─────────── */</span>
+<span class="hl-tag">USER INTERFACE</span>
+  ↕  HTML · CSS · JavaScript · Bootstrap
+  ↕  React / Vue / Angular
+
+<span class="hl-comment">/* ── NETWORK ──────────────────── */</span>
+<span class="hl-tag">HTTP / REST API / GraphQL</span>
+  ↕  Requests & Responses
+  ↕  JSON data exchange
+
+<span class="hl-comment">/* ── SERVER (BACKEND) ─────────── */</span>
+<span class="hl-tag">APPLICATION LOGIC</span>
+  ↕  Node.js / Express
+  ↕  Authentication · Authorization
+
+<span class="hl-comment">/* ── DATA LAYER ───────────────── */</span>
+<span class="hl-tag">DATABASE</span>
+  ↕  MongoDB / MySQL / PostgreSQL
+  ↕  CRUD operations</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 2. HTML ═══ -->
+<section class="section section-alt" id="html">
+  <div class="container">
+    <div class="section-label fade-up">03 — Section Two</div>
+    <h2 class="section-title fade-up delay-1">HTML — HyperText<br>Markup Language</h2>
+    <p class="section-intro fade-up delay-2">
+      HTML is the skeleton of every webpage. It defines the <em>structure and meaning</em> of web content
+      using a system of elements and attributes.
+    </p>
+    <hr class="divider">
+
+    <div class="row g-5">
+      <div class="col-lg-6 fade-up">
+        <div class="knowledge-block">
+          <h4>What is HTML?</h4>
+          <p>HTML (HyperText Markup Language) is the standard markup language for creating web pages.
+          It describes the structure of a web page <em>semantically</em> and originally included visual
+          cues for appearance. HTML elements are the building blocks of HTML pages.</p>
+        </div>
+        <div class="knowledge-block">
+          <h4>Semantic HTML</h4>
+          <p>Semantic elements like <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>,
+          <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code> describe the <em>meaning</em> of content,
+          not just its appearance. This improves accessibility for screen readers and SEO for search engines.</p>
+        </div>
+        <div class="knowledge-block">
+          <h4>Key Concepts</h4>
+          <p><strong>Elements:</strong> Building blocks defined by tags (e.g. <code>&lt;p&gt;</code>)<br>
+          <strong>Attributes:</strong> Additional info inside opening tags (e.g. <code>class</code>, <code>id</code>, <code>href</code>)<br>
+          <strong>Nesting:</strong> Elements can contain other elements, forming a tree structure (DOM)<br>
+          <strong>Forms:</strong> Collect user input with <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code></p>
+        </div>
+
+        <!-- Live HTML demo -->
+        <div class="demo-frame mt-4">
+          <span class="demo-label">Live Demo</span>
+          <h5 style="font-family:'Syne',sans-serif;font-size:1rem;margin-bottom:1rem;">Semantic Card</h5>
+          <article style="border:1px solid var(--border);padding:1.2rem;">
+            <header>
+              <h1 style="font-size:1.1rem;font-family:'Syne',sans-serif;">Article Heading</h1>
+              <p style="font-size:0.75rem;color:var(--muted);font-family:'DM Mono',monospace;">Published by <strong>Gagan Bhandari</strong> · May 2025</p>
+            </header>
+            <main>
+              <p style="font-size:0.88rem;color:var(--muted);margin:0.75rem 0;">This is the main content of the article. Semantic HTML makes it readable both for humans and machines.</p>
+            </main>
+            <footer style="border-top:1px solid var(--border);padding-top:0.75rem;margin-top:0.75rem;">
+              <a href="#" style="font-size:0.78rem;color:var(--rust);font-family:'DM Mono',monospace;">Read more →</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+
+      <div class="col-lg-6 fade-up delay-2">
+        <div class="code-panel">
+          <div class="code-header">
+            <div class="code-dot" style="background:#ff5f57;"></div>
+            <div class="code-dot" style="background:#febc2e;"></div>
+            <div class="code-dot" style="background:#28c840;"></div>
+            <span class="code-label">index.html</span>
+          </div>
+          <div class="code-body">
+            <pre><span class="hl-comment">&lt;!-- HTML Boilerplate --&gt;</span>
+<span class="hl-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="hl-tag">&lt;html</span> <span class="hl-attr">lang</span>=<span class="hl-val">"en"</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;head&gt;</span>
+  <span class="hl-tag">&lt;meta</span> <span class="hl-attr">charset</span>=<span class="hl-val">"UTF-8"</span><span class="hl-tag">/&gt;</span>
+  <span class="hl-tag">&lt;meta</span> <span class="hl-attr">name</span>=<span class="hl-val">"viewport"</span>
+        <span class="hl-attr">content</span>=<span class="hl-val">"width=device-width"</span><span class="hl-tag">/&gt;</span>
+  <span class="hl-tag">&lt;title&gt;</span>Gagan Bhandari<span class="hl-tag">&lt;/title&gt;</span>
+<span class="hl-tag">&lt;/head&gt;</span>
+<span class="hl-tag">&lt;body&gt;</span>
+
+  <span class="hl-comment">&lt;!-- Semantic structure --&gt;</span>
+  <span class="hl-tag">&lt;header&gt;</span>
+    <span class="hl-tag">&lt;nav&gt;</span>...<span class="hl-tag">&lt;/nav&gt;</span>
+  <span class="hl-tag">&lt;/header&gt;</span>
+
+  <span class="hl-tag">&lt;main&gt;</span>
+    <span class="hl-tag">&lt;section&gt;</span>
+      <span class="hl-tag">&lt;h1&gt;</span>Hello World<span class="hl-tag">&lt;/h1&gt;</span>
+      <span class="hl-tag">&lt;p&gt;</span>Welcome to my page!<span class="hl-tag">&lt;/p&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-val">"#contact"</span><span class="hl-tag">&gt;</span>
+        Contact Me
+      <span class="hl-tag">&lt;/a&gt;</span>
+    <span class="hl-tag">&lt;/section&gt;</span>
+
+    <span class="hl-tag">&lt;article&gt;</span>
+      <span class="hl-tag">&lt;img</span> <span class="hl-attr">src</span>=<span class="hl-val">"photo.jpg"</span>
+           <span class="hl-attr">alt</span>=<span class="hl-val">"My photo"</span><span class="hl-tag">/&gt;</span>
+      <span class="hl-tag">&lt;p&gt;</span>Article content...<span class="hl-tag">&lt;/p&gt;</span>
+    <span class="hl-tag">&lt;/article&gt;</span>
+  <span class="hl-tag">&lt;/main&gt;</span>
+
+  <span class="hl-tag">&lt;footer&gt;</span>
+    <span class="hl-tag">&lt;p&gt;</span>&amp;copy; 2025 Gagan Bhandari<span class="hl-tag">&lt;/p&gt;</span>
+  <span class="hl-tag">&lt;/footer&gt;</span>
+
+<span class="hl-tag">&lt;/body&gt;</span>
+<span class="hl-tag">&lt;/html&gt;</span></pre>
+          </div>
+        </div>
+
+        <!-- FAQ accordion -->
+        <div class="accordion mt-4" id="htmlAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#htmlQ1">
+                What is the DOM?
+              </button>
+            </h2>
+            <div id="htmlQ1" class="accordion-collapse collapse" data-bs-parent="#htmlAccordion">
+              <div class="accordion-body">The Document Object Model (DOM) is a tree-like representation of an HTML document. JavaScript uses the DOM to dynamically read, modify, add, or delete HTML elements and their content.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#htmlQ2">
+                Block vs Inline elements?
+              </button>
+            </h2>
+            <div id="htmlQ2" class="accordion-collapse collapse" data-bs-parent="#htmlAccordion">
+              <div class="accordion-body"><strong>Block</strong> elements (div, p, h1–h6, section) take up the full width available and start on a new line. <strong>Inline</strong> elements (span, a, strong, em) only take up as much space as necessary and don't force a line break.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#htmlQ3">
+                Why is accessibility important?
+              </button>
+            </h2>
+            <div id="htmlQ3" class="accordion-collapse collapse" data-bs-parent="#htmlAccordion">
+              <div class="accordion-body">Accessibility ensures websites work for everyone, including people using screen readers or keyboard-only navigation. Using semantic HTML, ARIA attributes, and alt text for images makes your site inclusive and also improves SEO.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3. CSS ═══ -->
+<section class="section" id="css">
+  <div class="container">
+    <div class="section-label fade-up">04 — Section Three</div>
+    <h2 class="section-title fade-up delay-1">CSS — Cascading<br>Style Sheets</h2>
+    <p class="section-intro fade-up delay-2">
+      CSS gives HTML its visual identity. It controls layout, colours, typography, spacing, and
+      animations — transforming plain markup into beautiful designs.
+    </p>
+    <hr class="divider">
+
+    <div class="row g-5">
+      <div class="col-lg-6 fade-up">
+        <div class="knowledge-block">
+          <h4>What is CSS?</h4>
+          <p>CSS (Cascading Style Sheets) is the language used to style and layout web pages — including colours,
+          fonts, and spacing. CSS describes how HTML elements should be rendered on screen, on paper, or in
+          other media. The "cascading" refers to how styles are inherited and overridden.</p>
+        </div>
+        <div class="knowledge-block">
+          <h4>The Box Model</h4>
+          <p>Every HTML element is a rectangular box. The box model consists of:
+          <strong>Content</strong> (the actual content) → <strong>Padding</strong> (space inside the border) →
+          <strong>Border</strong> (a border around the padding) → <strong>Margin</strong> (space outside the border).
+          Understanding this is fundamental to CSS layouts.</p>
+        </div>
+        <div class="knowledge-block">
+          <h4>Flexbox &amp; Grid</h4>
+          <p><strong>Flexbox</strong> is a one-dimensional layout method for arranging items in rows or columns.
+          <strong>CSS Grid</strong> is a two-dimensional system for creating complex layouts. Together, they replace
+          older techniques like floats and make responsive design far more intuitive.</p>
+        </div>
+        <div class="knowledge-block">
+          <h4>CSS Variables &amp; Animations</h4>
+          <p>Custom properties (<code>--color-primary: #c0392b;</code>) enable consistent theming.
+          CSS animations and transitions bring pages to life without JavaScript — from simple hover states
+          to complex keyframe sequences.</p>
+        </div>
+
+        <!-- Hover Demo -->
+        <div class="demo-frame">
+          <span class="demo-label">Interactive Demo</span>
+          <p style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);margin-bottom:1rem;">Hover over the box to see CSS transitions:</p>
+          <div class="css-box"></div>
+          <p style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--muted);text-align:center;">
+            transform: rotate(45deg) scale(1.2);<br>
+            background: var(--gold);<br>
+            border-radius: 50%;
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-6 fade-up delay-2">
+        <div class="code-panel">
+          <div class="code-header">
+            <div class="code-dot" style="background:#ff5f57;"></div>
+            <div class="code-dot" style="background:#febc2e;"></div>
+            <div class="code-dot" style="background:#28c840;"></div>
+            <span class="code-label">styles.css</span>
+          </div>
+          <div class="code-body">
+            <pre><span class="hl-comment">/* CSS Custom Properties */</span>
+<span class="hl-tag">:root</span> {
+  <span class="hl-attr">--color-primary</span>: <span class="hl-val">#c0392b</span>;
+  <span class="hl-attr">--font-body</span>: <span class="hl-val">'Lora', serif</span>;
+  <span class="hl-attr">--spacing-lg</span>: <span class="hl-val">2rem</span>;
+}
+
+<span class="hl-comment">/* Flexbox Layout */</span>
+<span class="hl-tag">.container</span> {
+  <span class="hl-attr">display</span>: <span class="hl-val">flex</span>;
+  <span class="hl-attr">gap</span>: <span class="hl-val">var(--spacing-lg)</span>;
+  <span class="hl-attr">align-items</span>: <span class="hl-val">center</span>;
+  <span class="hl-attr">justify-content</span>: <span class="hl-val">space-between</span>;
+}
+
+<span class="hl-comment">/* CSS Grid */</span>
+<span class="hl-tag">.grid</span> {
+  <span class="hl-attr">display</span>: <span class="hl-val">grid</span>;
+  <span class="hl-attr">grid-template-columns</span>: <span class="hl-val">repeat(3, 1fr)</span>;
+  <span class="hl-attr">gap</span>: <span class="hl-val">1.5rem</span>;
+}
+
+<span class="hl-comment">/* Animation */</span>
+<span class="hl-tag">.card</span> {
+  <span class="hl-attr">transition</span>: <span class="hl-val">transform 0.3s ease</span>;
+}
+<span class="hl-tag">.card:hover</span> {
+  <span class="hl-attr">transform</span>: <span class="hl-val">translateY(-8px)</span>;
+}
+
+<span class="hl-comment">/* Media Query (Mobile First) */</span>
+<span class="hl-kw">@media</span> (max-width: <span class="hl-num">768px</span>) {
+  <span class="hl-tag">.grid</span> {
+    <span class="hl-attr">grid-template-columns</span>: <span class="hl-val">1fr</span>;
+  }
+}
+
+<span class="hl-comment">/* Keyframe Animation */</span>
+<span class="hl-kw">@keyframes</span> fadeIn {
+  <span class="hl-kw">from</span> { <span class="hl-attr">opacity</span>: <span class="hl-num">0</span>; <span class="hl-attr">transform</span>: translateY(<span class="hl-num">20px</span>); }
+  <span class="hl-kw">to</span>   { <span class="hl-attr">opacity</span>: <span class="hl-num">1</span>; <span class="hl-attr">transform</span>: translateY(<span class="hl-num">0</span>); }
+}</pre>
+          </div>
+        </div>
+
+        <!-- CSS card visual demo -->
+        <div class="css-card-demo mt-4">
+          <div style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;color:#6a6a5a;margin-bottom:0.5rem;">GRADIENT · SHADOW · CUSTOM PROPERTIES</div>
+          <h4 style="font-family:'Syne',sans-serif;font-size:1.1rem;margin-bottom:0.5rem;">CSS is Design</h4>
+          <p style="font-size:0.85rem;color:#9a9080;line-height:1.7;">This card uses CSS custom properties, a radial gradient background, and layered pseudo-elements to create depth and atmosphere — all without any images.</p>
+          <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <span style="background:rgba(192,57,43,0.2);color:#e07070;font-family:'DM Mono',monospace;font-size:0.65rem;padding:0.2rem 0.5rem;">var(--color)</span>
+            <span style="background:rgba(192,57,43,0.2);color:#e07070;font-family:'DM Mono',monospace;font-size:0.65rem;padding:0.2rem 0.5rem;">radial-gradient</span>
+            <span style="background:rgba(192,57,43,0.2);color:#e07070;font-family:'DM Mono',monospace;font-size:0.65rem;padding:0.2rem 0.5rem;">::before</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 4. BOOTSTRAP ═══ -->
+<section class="section section-dark" id="bootstrap">
+  <div class="container">
+    <div class="section-label fade-up">05 — Section Four</div>
+    <h2 class="section-title fade-up delay-1" style="color:var(--cream);">Bootstrap<br>Framework</h2>
+    <p class="section-intro fade-up delay-2">
+      Bootstrap is the world's most popular CSS framework. It provides a responsive grid system,
+      pre-built components, and utility classes that dramatically speed up development.
+    </p>
+    <hr style="border-color:#3a3a2e;margin-bottom:3.5rem;">
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-6 col-lg-3 fade-up">
+        <div class="topic-card" style="background:#222218;border-color:#3a3a2e;">
+          <div class="card-icon" style="background:var(--rust);"><i class="bi bi-grid-3x3-gap"></i></div>
+          <h3 style="color:var(--cream);">Grid System</h3>
+          <p>12-column responsive grid built on Flexbox. Use <code>.col-md-6</code>, <code>.col-lg-4</code>
+          classes to create layouts that adapt to any screen size automatically.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-up delay-1">
+        <div class="topic-card" style="background:#222218;border-color:#3a3a2e;">
+          <div class="card-icon" style="background:var(--rust);"><i class="bi bi-puzzle"></i></div>
+          <h3 style="color:var(--cream);">Components</h3>
+          <p>Ready-made UI components: navbars, cards, modals, carousels, accordions, badges, alerts,
+          and more. Just add classes — no CSS writing required.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-up delay-2">
+        <div class="topic-card" style="background:#222218;border-color:#3a3a2e;">
+          <div class="card-icon" style="background:var(--rust);"><i class="bi bi-tools"></i></div>
+          <h3 style="color:var(--cream);">Utilities</h3>
+          <p>Hundreds of utility classes for spacing (<code>m-3</code>, <code>p-4</code>), display,
+          flexbox, text alignment, colours, and more — inspired by utility-first CSS.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-up delay-3">
+        <div class="topic-card" style="background:#222218;border-color:#3a3a2e;">
+          <div class="card-icon" style="background:var(--rust);"><i class="bi bi-phone"></i></div>
+          <h3 style="color:var(--cream);">Responsive</h3>
+          <p>Mobile-first design philosophy with 6 breakpoints: <code>xs</code>, <code>sm</code>,
+          <code>md</code>, <code>lg</code>, <code>xl</code>, <code>xxl</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-5">
+      <div class="col-lg-6 fade-up">
+        <div class="knowledge-block" style="border-left-color:var(--gold);">
+          <h4 style="color:var(--cream);">Why Bootstrap?</h4>
+          <p>Bootstrap eliminates the need to write repetitive CSS from scratch. Its consistent design language
+          and extensive documentation make it ideal for rapid prototyping, team projects, and ensuring
+          cross-browser compatibility.</p>
+        </div>
+        <div class="knowledge-block" style="border-left-color:var(--gold);">
+          <h4 style="color:var(--cream);">Bootstrap 5 vs 4</h4>
+          <p>Bootstrap 5 dropped the jQuery dependency, improved the grid system with RTL support,
+          added new utility classes, and introduced the Offcanvas component. It also improved
+          the forms system and introduced CSS custom properties.</p>
+        </div>
+
+        <!-- Live Bootstrap demo -->
+        <div style="border:1px solid #3a3a2e;padding:2rem;position:relative;margin-top:1.5rem;">
+          <span style="position:absolute;top:-12px;left:1.5rem;background:var(--gold);color:var(--ink);font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.12em;padding:0.15rem 0.7rem;text-transform:uppercase;">Live Bootstrap Demo</span>
+          <!-- Bootstrap grid demo -->
+          <div class="row g-2 mb-3">
+            <div class="col-6"><div style="background:rgba(192,57,43,0.2);padding:0.6rem;font-family:'DM Mono',monospace;font-size:0.65rem;color:#e07070;text-align:center;">.col-6</div></div>
+            <div class="col-6"><div style="background:rgba(212,160,23,0.2);padding:0.6rem;font-family:'DM Mono',monospace;font-size:0.65rem;color:#d4a017;text-align:center;">.col-6</div></div>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-4"><div style="background:rgba(192,57,43,0.2);padding:0.6rem;font-family:'DM Mono',monospace;font-size:0.65rem;color:#e07070;text-align:center;">.col-4</div></div>
+            <div class="col-4"><div style="background:rgba(212,160,23,0.2);padding:0.6rem;font-family:'DM Mono',monospace;font-size:0.65rem;color:#d4a017;text-align:center;">.col-4</div></div>
+            <div class="col-4"><div style="background:rgba(136,170,221,0.2);padding:0.6rem;font-family:'DM Mono',monospace;font-size:0.65rem;color:#88aadd;text-align:center;">.col-4</div></div>
+          </div>
+          <!-- Bootstrap badges + buttons -->
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge bg-danger">Danger</span>
+            <span class="badge bg-warning text-dark">Warning</span>
+            <span class="badge bg-info">Info</span>
+            <span class="badge bg-secondary">Secondary</span>
+          </div>
+          <!-- Bootstrap alert -->
+          <div class="alert alert-warning alert-dismissible mb-0" role="alert" style="border-radius:0;font-size:0.82rem;">
+            <strong>Bootstrap alert!</strong> This is a dismissible Bootstrap alert component.
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 fade-up delay-2">
+        <div class="code-panel">
+          <div class="code-header">
+            <div class="code-dot" style="background:#ff5f57;"></div>
+            <div class="code-dot" style="background:#febc2e;"></div>
+            <div class="code-dot" style="background:#28c840;"></div>
+            <span class="code-label">bootstrap-example.html</span>
+          </div>
+          <div class="code-body">
+            <pre><span class="hl-comment">&lt;!-- Bootstrap Grid --&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"container"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"row g-4"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"col-md-6 col-lg-4"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-comment">&lt;!-- Card Component --&gt;</span>
+      <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"card shadow-sm"</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"card-body"</span><span class="hl-tag">&gt;</span>
+          <span class="hl-tag">&lt;h5</span> <span class="hl-attr">class</span>=<span class="hl-val">"card-title"</span><span class="hl-tag">&gt;</span>
+            Card Title
+          <span class="hl-tag">&lt;/h5&gt;</span>
+          <span class="hl-tag">&lt;p</span> <span class="hl-attr">class</span>=<span class="hl-val">"card-text text-muted"</span><span class="hl-tag">&gt;</span>
+            Card description here.
+          <span class="hl-tag">&lt;/p&gt;</span>
+          <span class="hl-tag">&lt;a</span> <span class="hl-attr">href</span>=<span class="hl-val">"#"</span>
+             <span class="hl-attr">class</span>=<span class="hl-val">"btn btn-primary"</span><span class="hl-tag">&gt;</span>
+            Learn More
+          <span class="hl-tag">&lt;/a&gt;</span>
+        <span class="hl-tag">&lt;/div&gt;</span>
+      <span class="hl-tag">&lt;/div&gt;</span>
+    <span class="hl-tag">&lt;/div&gt;</span>
+  <span class="hl-tag">&lt;/div&gt;</span>
+<span class="hl-tag">&lt;/div&gt;</span>
+
+<span class="hl-comment">&lt;!-- Bootstrap Navbar --&gt;</span>
+<span class="hl-tag">&lt;nav</span> <span class="hl-attr">class</span>=<span class="hl-val">"navbar navbar-expand-lg
+       navbar-dark bg-dark"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"container"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;a</span> <span class="hl-attr">class</span>=<span class="hl-val">"navbar-brand"</span>
+       <span class="hl-attr">href</span>=<span class="hl-val">"#"</span><span class="hl-tag">&gt;</span>Brand<span class="hl-tag">&lt;/a&gt;</span>
+  <span class="hl-tag">&lt;/div&gt;</span>
+<span class="hl-tag">&lt;/nav&gt;</span>
+
+<span class="hl-comment">&lt;!-- Utility Classes --&gt;</span>
+<span class="hl-tag">&lt;div</span> <span class="hl-attr">class</span>=<span class="hl-val">"d-flex justify-content-between
+       align-items-center p-4 mt-3
+       bg-light rounded"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;h2</span> <span class="hl-attr">class</span>=<span class="hl-val">"fw-bold text-danger mb-0"</span><span class="hl-tag">&gt;</span>
+    Hello Bootstrap!
+  <span class="hl-tag">&lt;/h2&gt;</span>
+  <span class="hl-tag">&lt;span</span> <span class="hl-attr">class</span>=<span class="hl-val">"badge bg-warning"</span><span class="hl-tag">&gt;</span>
+    New
+  <span class="hl-tag">&lt;/span&gt;</span>
+<span class="hl-tag">&lt;/div&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 5. JAVASCRIPT ═══ -->
+<section class="section section-alt" id="javascript">
+  <div class="container">
+    <div class="section-label fade-up">06 — Section Five</div>
+    <h2 class="section-title fade-up delay-1">JavaScript —<br>The Language of the Web</h2>
+    <p class="section-intro fade-up delay-2">
+      JavaScript brings web pages to life. It enables interactivity, dynamic content, API calls,
+      animations, and forms the backbone of modern web frameworks.
+    </p>
+    <hr class="divider">
+
+    <div class="row g-5">
+      <div class="col-lg-6 fade-up">
+        <div class="knowledge-block">
+          <h4>What is JavaScript?</h4>
+          <p>JavaScript is a lightweight, interpreted, high-level programming language with first-class functions.
+          It is most well-known as the scripting language for web pages but is also used in server-side environments
+          (Node.js), mobile apps, and desktop applications.</p>
+        </div>
+        <div class="knowledge-block">
+          <h4>DOM Manipulation</h4>
+          <p>JavaScript interacts with HTML through the DOM API. <code>document.querySelector()</code>,
+          <code>addEventListener()</code>, <code>innerHTML</code>, and <code>classList</code> are the core
+          tools for dynamically changing page content and structure without reloading.</p>
+        </div>
+        <div class="knowledge-block">
+          <h4>Modern JS (ES6+)</h4>
+          <p><strong>Arrow functions:</strong> <code>const fn = () =&gt; {}</code><br>
+          <strong>Destructuring:</strong> <code>const { name, age } = user;</code><br>
+          <strong>Template literals:</strong> <code>`Hello, ${name}!`</code><br>
+          <strong>Async/Await:</strong> Cleaner asynchronous code for API calls<br>
+          <strong>Modules:</strong> <code>import</code> / <code>export</code> for organising code</p>
+        </div>
+
+        <!-- Interactive JS Demo -->
+        <div class="demo-frame">
+          <span class="demo-label">Interactive JS Demo</span>
+          <p style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);margin-bottom:1rem;">A live counter built with JavaScript DOM manipulation:</p>
+          <div class="text-center">
+            <div class="js-counter" id="counterDisplay">0</div>
+            <div style="margin:1rem 0;">
+              <button class="js-btn" onclick="changeCounter(-1)">− Decrement</button>
+              <button class="js-btn" onclick="changeCounter(1)">+ Increment</button>
+              <button class="js-btn" onclick="resetCounter()">↺ Reset</button>
+            </div>
+          </div>
+          <div id="jsOutput">// Output log appears here...</div>
+        </div>
+
+        <!-- Fetch API demo area -->
+        <div class="demo-frame mt-4">
+          <span class="demo-label">Fetch API Demo</span>
+          <p style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);margin-bottom:1rem;">Click to fetch a random quote (async/await):</p>
+          <button class="js-btn" onclick="fetchQuote()"><i class="bi bi-arrow-repeat"></i> Fetch Quote</button>
+          <div id="quoteOutput" style="font-family:'DM Mono',monospace;font-size:0.78rem;background:var(--code-bg);color:#d4ccb4;padding:0.8rem 1rem;margin-top:1rem;min-height:3rem;">// Click the button to fetch a quote...</div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 fade-up delay-2">
+        <div class="code-panel">
+          <div class="code-header">
+            <div class="code-dot" style="background:#ff5f57;"></div>
+            <div class="code-dot" style="background:#febc2e;"></div>
+            <div class="code-dot" style="background:#28c840;"></div>
+            <span class="code-label">app.js</span>
+          </div>
+          <div class="code-body">
+            <pre><span class="hl-comment">// ── Variables & Data Types ──</span>
+<span class="hl-kw">const</span> name = <span class="hl-str">"Gagan Bhandari"</span>;
+<span class="hl-kw">let</span> age = <span class="hl-num">22</span>;
+<span class="hl-kw">const</span> skills = [<span class="hl-str">"HTML"</span>, <span class="hl-str">"CSS"</span>, <span class="hl-str">"JS"</span>];
+
+<span class="hl-comment">// ── DOM Manipulation ──</span>
+<span class="hl-kw">const</span> btn = document.<span class="hl-fn">querySelector</span>(<span class="hl-str">".btn"</span>);
+btn.<span class="hl-fn">addEventListener</span>(<span class="hl-str">"click"</span>, () => {
+  document.<span class="hl-fn">getElementById</span>(<span class="hl-str">"output"</span>)
+    .textContent = <span class="hl-str">`Hello, ${name}!`</span>;
+});
+
+<span class="hl-comment">// ── Array Methods ──</span>
+<span class="hl-kw">const</span> upper = skills.<span class="hl-fn">map</span>(s => s.<span class="hl-fn">toUpperCase</span>());
+<span class="hl-kw">const</span> hasJS = skills.<span class="hl-fn">includes</span>(<span class="hl-str">"JS"</span>); <span class="hl-comment">// true</span>
+
+<span class="hl-comment">// ── Functions ──</span>
+<span class="hl-kw">function</span> <span class="hl-fn">greet</span>(person) {
+  <span class="hl-kw">return</span> <span class="hl-str">`Welcome, ${person}!`</span>;
+}
+
+<span class="hl-comment">// ── Arrow Function ──</span>
+<span class="hl-kw">const</span> <span class="hl-fn">double</span> = n => n * <span class="hl-num">2</span>;
+
+<span class="hl-comment">// ── Async / Await (Fetch API) ──</span>
+<span class="hl-kw">async function</span> <span class="hl-fn">getData</span>() {
+  <span class="hl-kw">try</span> {
+    <span class="hl-kw">const</span> res = <span class="hl-kw">await</span> <span class="hl-fn">fetch</span>(<span class="hl-str">"https://api.example.com"</span>);
+    <span class="hl-kw">const</span> data = <span class="hl-kw">await</span> res.<span class="hl-fn">json</span>();
+    console.<span class="hl-fn">log</span>(data);
+  } <span class="hl-kw">catch</span> (err) {
+    console.<span class="hl-fn">error</span>(<span class="hl-str">"Error:"</span>, err);
+  }
+}
+
+<span class="hl-comment">// ── Objects ──</span>
+<span class="hl-kw">const</span> developer = {
+  name: <span class="hl-str">"Gagan"</span>,
+  role: <span class="hl-str">"Frontend Dev"</span>,
+  skills,
+  <span class="hl-fn">introduce</span>() {
+    <span class="hl-kw">return</span> <span class="hl-str">`Hi, I'm ${this.name}`</span>;
+  }
+};
+
+<span class="hl-comment">// ── Class (ES6) ──</span>
+<span class="hl-kw">class</span> <span class="hl-fn">Component</span> {
+  <span class="hl-fn">constructor</span>(el) {
+    <span class="hl-kw">this</span>.el = document.<span class="hl-fn">querySelector</span>(el);
+  }
+  <span class="hl-fn">render</span>(html) {
+    <span class="hl-kw">this</span>.el.innerHTML = html;
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="section section-dark" id="contact">
+  <div class="container">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-8 fade-up">
+        <div class="section-label">07 — Get in Touch</div>
+        <h2 class="section-title" style="color:var(--cream);">Let's work<br>together.</h2>
+        <p style="color:#9a9080;max-width:500px;margin:0 auto 2.5rem;line-height:1.8;">
+          I'm actively seeking junior frontend developer opportunities.
+          If you have a project, a role, or just want to say hello —
+          my inbox is always open.
+        </p>
+        <a href="mailto:gagan.bhandari@example.com" class="contact-email">
+          gagan.bhandari@email.com
+        </a>
+
+        <div style="margin-top:3rem;display:flex;justify-content:center;gap:0.5rem;">
+          <a href="#" class="social-link"><i class="bi bi-github"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-link"><i class="bi bi-globe"></i></a>
+        </div>
+
+        <div class="footer-nav mt-4">
+          <a href="#home">Home</a>
+          <a href="#fullstack">Full Stack</a>
+          <a href="#html">HTML</a>
+          <a href="#css">CSS</a>
+          <a href="#bootstrap">Bootstrap</a>
+          <a href="#javascript">JavaScript</a>
+        </div>
+
+        <p style="font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;color:#4a4a3e;margin-top:2.5rem;">
+          © 2025 GAGAN BHANDARI · BUILT WITH HTML · CSS · BOOTSTRAP · JAVASCRIPT
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // ── Scroll fade-in ──
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // ── Progress bars animated on scroll ──
+  const pbObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('.progress-bar').forEach(bar => {
+          bar.style.width = bar.style.width; // trigger reflow
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.progress').forEach(p => pbObserver.observe(p));
+
+  // ── JS Counter demo ──
+  let count = 0;
+  function changeCounter(val) {
+    count += val;
+    document.getElementById('counterDisplay').textContent = count;
+    const color = count > 0 ? '#98c598' : count < 0 ? '#e07070' : '#d4ccb4';
+    document.getElementById('jsOutput').innerHTML =
+      `<span style="color:${color}">// counter = ${count}</span>\n` +
+      `<span style="color:#6a6a5a">// Operation: ${val > 0 ? 'increment' : 'decrement'} by ${Math.abs(val)}</span>`;
+  }
+  function resetCounter() {
+    count = 0;
+    document.getElementById('counterDisplay').textContent = 0;
+    document.getElementById('jsOutput').innerHTML =
+      '<span style="color:#88aadd">// counter reset to 0</span>';
+  }
+
+  // ── Fetch API demo (simulated) ──
+  const quotes = [
+    { text: "Code is like humor. When you have to explain it, it's bad.", author: "Cory House" },
+    { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
+    { text: "Simplicity is the soul of efficiency.", author: "Austin Freeman" },
+    { text: "Make it work, make it right, make it fast.", author: "Kent Beck" },
+    { text: "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.", author: "Martin Fowler" },
+  ];
+  async function fetchQuote() {
+    const el = document.getElementById('quoteOutput');
+    el.innerHTML = '<span style="color:#6a6a5a">// fetching...</span>';
+    await new Promise(r => setTimeout(r, 600));
+    const q = quotes[Math.floor(Math.random() * quotes.length)];
+    el.innerHTML = `<span style="color:#d4a017">"${q.text}"</span>\n<span style="color:#6a6a5a">— ${q.author}</span>`;
+  }
+
+  // ── Smooth active nav ──
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
